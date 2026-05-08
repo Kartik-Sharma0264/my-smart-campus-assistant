@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LPU Smart Campus AI</title>
+
+    <!-- LEAFLET -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css"/>
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- HOME SCREEN -->
+    <div id="homeScreen" class="screen active">
+
+        <div class="hero">
+            <h1>LPU Smart Campus AI</h1>
+        </div>
+
+        <div class="cards">
+            <!-- USER PROFILE CARD -->
+<div class="card" onclick="showScreen('profileScreen')">
+    <i class="fa-solid fa-user"></i>
+    <h2>My Profile</h2>
+    <p>Student dashboard info</p>
+</div>
+
+<!-- DASHBOARD CARD -->
+<div class="card" onclick="showScreen('dashboardScreen')">
+    <i class="fa-solid fa-chart-line"></i>
+    <h2>Dashboard</h2>
+    <p>CGPA + Attendance overview</p>
+</div>
+<div id="profileScreen" class="screen">
+
+    <div class="topbar">
+        <button onclick="showScreen('homeScreen')">←</button>
+        <h2>Student Profile</h2>
+    </div>
+
+    <div class="calculator-box">
+
+        <input id="studentName" placeholder="Enter Name">
+        <input id="studentCourse" placeholder="Course (CSE/ECE)">
+        <input id="studentSem" placeholder="Semester">
+
+        <button onclick="saveProfile()">Save Profile</button>
+
+        <div id="profileOutput"></div>
+
+    </div>
+</div>
+<div id="dashboardScreen" class="screen">
+
+    <div class="topbar">
+        <button onclick="showScreen('homeScreen')">←</button>
+        <h2>Dashboard</h2>
+    </div>
+
+    <div class="dashboard-container">
+
+        <div class="dash-card">
+            <h3>CGPA</h3>
+            <h1 id="dashCgpa">--</h1>
+        </div>
+
+        <div class="dash-card">
+            <h3>Attendance</h3>
+            <h1 id="dashAttendance">--</h1>
+        </div>
+
+        <div class="dash-card">
+            <h3>Profile</h3>
+            <p id="dashProfile">Not set</p>
+        </div>
+
+    </div>
+</div>
+
+            <div class="card" onclick="showScreen('mapScreen')">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <h2>Campus Navigation</h2>
+                <p>Find shortest walking routes inside LPU.</p>
+            </div>
+
+            <div class="card" onclick="showScreen('cgpaScreen')">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h2>CGPA Calculator</h2>
+                <p>Calculate CGPA using marks.</p>
+            </div>
+
+            <div class="card" onclick="showScreen('attendanceScreen')">
+                <i class="fa-solid fa-calendar-check"></i>
+                <h2>Attendance Calculator</h2>
+                <p>Check shortage and safe bunks.</p>
+            </div>
+
+            <!-- ⭐ NEW COURSES FEATURE -->
+            <div class="card" onclick="showScreen('courseScreen')">
+                <i class="fa-solid fa-book"></i>
+                <h2>Online Courses</h2>
+                <p>Semester-wise learning resources.</p>
+            </div>
+            
+
+        </div>
+
+    </div>
+    
+
+    <!-- ===================================== -->
+    <!-- MAP SCREEN -->
+    <!-- ===================================== -->
+
+    <div id="mapScreen" class="screen">
+
+        <div class="topbar">
+            <button onclick="showScreen('homeScreen')">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <h2>Campus Navigation</h2>
+        </div>
+
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="Search building..." onkeyup="searchBuilding()">
+            <select id="start"></select>
+            <select id="end"></select>
+            <button onclick="findRoute()">Find Route</button>
+            <button onclick="getUserLocation()">My Location</button>
+
+            <div class="route-info">
+                <p id="distance">Distance: --</p>
+                <p id="time">Walking Time: --</p>
+            </div>
+        </div>
+
+        <div id="map"></div>
+
+    </div>
+
+    <!-- ===================================== -->
+    <!-- CGPA SCREEN -->
+    <!-- ===================================== -->
+<div id="cgpaScreen" class="screen">
+
+    <div class="topbar">
+        <button onclick="showScreen('homeScreen')">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <h2>CGPA Calculator</h2>
+    </div>
+
+    <div class="calculator-box">
+
+        <input type="number" id="marks1" placeholder="Subject 1 Marks">
+        <input type="number" id="credit1" placeholder="Subject 1 Credits">
+
+        <input type="number" id="marks2" placeholder="Subject 2 Marks">
+        <input type="number" id="credit2" placeholder="Subject 2 Credits">
+
+        <input type="number" id="marks3" placeholder="Subject 3 Marks">
+        <input type="number" id="credit3" placeholder="Subject 3 Credits">
+
+        <input type="number" id="marks4" placeholder="Subject 4 Marks">
+        <input type="number" id="credit4" placeholder="Subject 4 Credits">
+
+        <button onclick="calculateCGPA()">Calculate CGPA</button>
+
+        <h2 id="cgpaResult">CGPA: --</h2>
+
+    </div>
+
+</div>
+    <!-- ===================================== -->
+    <!-- ATTENDANCE SCREEN -->
+    <!-- ===================================== -->
+
+    <div id="attendanceScreen" class="screen">
+
+        <div class="topbar">
+            <button onclick="showScreen('homeScreen')">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <h2>Attendance Calculator</h2>
+        </div>
+
+        <div class="calculator-box">
+
+            <input type="number" id="semesterClasses" placeholder="Total Classes in Semester">
+            <input type="number" id="conductedClasses" placeholder="Classes Conducted Till Now">
+            <input type="number" id="attendedClasses" placeholder="Classes Attended">
+
+            <button onclick="calculateAttendance()">Calculate Attendance</button>
+
+            <h2 id="attendanceResult">Attendance: --</h2>
+            <p id="attendanceMessage"></p>
+
+        </div>
+
+    </div>
+    
+
+    <!-- ===================================== -->
+    <!-- ⭐ NEW COURSES SCREEN -->
+    <!-- ===================================== -->
+<div id="courseScreen" class="screen">
+
+    <div class="topbar">
+        <button onclick="showScreen('homeScreen')">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <h2>Smart Learning Hub</h2>
+    </div>
+
+    <div class="calculator-box">
+
+        <!-- COURSE -->
+        <select id="branchSelect" onchange="resetSemester()">
+            <option value="">Select Course</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+        </select>
+
+        <!-- SEMESTER -->
+        <select id="semSelect" onchange="loadLearningData()" disabled>
+            <option value="">Select Semester</option>
+        </select>
+
+        <button onclick="loadLearningData()">
+            Get Learning Resources
+        </button>
+
+        <!-- OUTPUT -->
+        <div id="courseOutput"></div>
+
+    </div>
+
+</div>
+<!-- AI BUTTON -->
+<button id="aiBtn" onclick="toggleChat()">
+    <i class="fa-solid fa-robot"></i>
+</button>
+
+<!-- CHATBOX -->
+<div id="chatbox">
+
+    <div class="chat-header">LPU Assistant AI</div>
+
+    <div id="chatMessages"></div>
+
+    <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Ask something...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+</div>
+
+
+<!-- LEAFLET -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+
+<!-- JS -->
+<script src="script.js"></script>
+
+
+</body>
+</html>

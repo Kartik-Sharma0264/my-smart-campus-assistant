@@ -1,0 +1,949 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f1f5f9;
+    overflow:hidden;
+}
+
+/* ===================================== */
+/* SCREENS */
+/* ===================================== */
+
+.screen{
+    display:none;
+    width:100%;
+    height:100vh;
+}
+
+.active{
+    display:block;
+}
+
+/* ===================================== */
+/* HERO */
+/* ===================================== */
+
+.hero{
+    text-align:center;
+    padding-top:60px;
+}
+
+.hero h1{
+    font-size:55px;
+    color:#2563eb;
+}
+
+.hero p{
+    margin-top:10px;
+    color:#64748b;
+    font-size:18px;
+}
+
+/* ===================================== */
+/* CARDS */
+/* ===================================== */
+
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin-top:60px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:300px;
+    background:white;
+    padding:35px;
+    border-radius:28px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card i{
+    font-size:50px;
+    color:#2563eb;
+    margin-bottom:20px;
+}
+
+.card h2{
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#64748b;
+}
+
+/* ===================================== */
+/* TOPBAR */
+/* ===================================== */
+
+.topbar{
+    height:70px;
+    background:white;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:0 20px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+.topbar button{
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:12px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+/* ===================================== */
+/* MAP CONTROLS */
+/* ===================================== */
+
+.controls{
+    background:white;
+    padding:15px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.controls input,
+.controls select,
+.controls button,
+.calculator-box input,
+.calculator-box button{
+    padding:12px;
+    border-radius:12px;
+    border:1px solid #cbd5e1;
+    outline:none;
+}
+
+.controls button,
+.calculator-box button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.route-info{
+    background:#eff6ff;
+    padding:12px 18px;
+    border-radius:15px;
+}
+
+/* ===================================== */
+/* MAP */
+/* ===================================== */
+
+#map{
+    width:100%;
+    height:calc(100vh - 140px);
+}
+
+/* ===================================== */
+/* CALCULATORS */
+/* ===================================== */
+
+.calculator-box{
+    width:450px;
+    max-width:95%;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.calculator-box input,
+.calculator-box button{
+    width:100%;
+    margin-top:15px;
+}
+
+.calculator-box h2,
+.calculator-box p{
+    margin-top:20px;
+    text-align:center;
+}
+
+/* ===================================== */
+/* FLOATING AI */
+/* ===================================== */
+
+#floatingAI{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:75px;
+    height:75px;
+    border-radius:50%;
+    border:none;
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+    color:white;
+    font-size:30px;
+    cursor:pointer;
+    z-index:99999;
+    box-shadow:0 12px 30px rgba(0,0,0,0.2);
+}
+
+/* ===================================== */
+/* AI PANEL */
+/* ===================================== */
+
+#aiAssistant{
+    position:fixed;
+    right:20px;
+    bottom:110px;
+    width:380px;
+    height:600px;
+    background:white;
+    border-radius:28px;
+    overflow:hidden;
+    display:none;
+    flex-direction:column;
+    z-index:99999;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+/* ===================================== */
+/* AI HEADER */
+/* ===================================== */
+
+.ai-header{
+    height:80px;
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+    color:white;
+}
+
+.ai-title{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.ai-dot{
+    width:15px;
+    height:15px;
+    background:#22c55e;
+    border-radius:50%;
+}
+
+.ai-header button{
+    border:none;
+    background:transparent;
+    color:white;
+    font-size:24px;
+    cursor:pointer;
+}
+
+/* ===================================== */
+/* CHAT */
+/* ===================================== */
+
+#chatMessages{
+    flex:1;
+    overflow-y:auto;
+    padding:15px;
+    background:#f8fafc;
+}
+
+.quick-actions{
+    display:flex;
+    gap:10px;
+    padding:10px;
+    flex-wrap:wrap;
+    background:white;
+}
+
+.quick-actions button{
+    border:none;
+    background:#eff6ff;
+    color:#2563eb;
+    padding:10px 14px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.chat-input{
+    display:flex;
+    gap:10px;
+    padding:15px;
+    background:white;
+    border-top:1px solid #ddd;
+}
+
+.chat-input input{
+    flex:1;
+    padding:14px;
+    border-radius:15px;
+    border:1px solid #ddd;
+    outline:none;
+}
+
+.chat-input button{
+    width:55px;
+    height:55px;
+    border-radius:15px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    font-size:20px;
+}
+
+/* ===================================== */
+/* LEAFLET */
+/* ===================================== */
+
+.leaflet-routing-container{
+    display:none;
+}
+
+/* ===================================== */
+/* MOBILE */
+/* ===================================== */
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .cards{
+        margin-top:30px;
+    }
+
+    .card{
+        width:90%;
+    }
+
+    #aiAssistant{
+        width:95%;
+        right:2.5%;
+        height:85vh;
+    }
+ /* ===================================== */
+/* COURSES SCREEN UI */
+/* ===================================== */
+
+#courseScreen select{
+    width:100%;
+    margin-top:15px;
+    padding:12px;
+    border-radius:12px;
+    border:1px solid #cbd5e1;
+    outline:none;
+    background:white;
+    font-size:15px;
+}
+
+#courseScreen button{
+    width:100%;
+    margin-top:15px;
+    padding:12px;
+    border-radius:12px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+
+#courseScreen button:hover{
+    background:#1d4ed8;
+}
+
+/* Course output container */
+#courseOutput{
+    margin-top:20px;
+}
+
+/* Individual course card */
+.course-card{
+    background:#ffffff;
+    padding:18px;
+    margin-top:15px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    text-align:left;
+    transition:0.3s;
+}
+
+.course-card:hover{
+    transform:translateY(-4px);
+}
+
+.course-card h3{
+    color:#2563eb;
+    margin-bottom:10px;
+}
+
+/* Course links */
+.course-card a{
+    display:block;
+    margin-top:6px;
+    color:#7c3aed;
+    text-decoration:none;
+    font-weight:500;
+}
+
+.course-card a:hover{
+    text-decoration:underline;
+}
+}
+/* ===================================== */
+/* ⭐ MODERN INPUT STYLE IMPROVEMENT */
+/* ===================================== */
+
+input, select{
+    transition:0.3s;
+    background:white;
+}
+
+input:focus, select:focus{
+    border:1px solid #2563eb;
+    box-shadow:0 0 8px rgba(37,99,235,0.2);
+}
+
+/* ===================================== */
+/* ⭐ BUTTON IMPROVEMENTS */
+/* ===================================== */
+
+button{
+    transition:0.3s ease;
+}
+
+button:hover{
+    transform:scale(1.03);
+    box-shadow:0 6px 15px rgba(37,99,235,0.25);
+}
+
+/* ===================================== */
+/* ⭐ CARD IMPROVEMENT (HOME SCREEN) */
+/* ===================================== */
+
+.card{
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(37,99,235,0.1),
+        transparent
+    );
+    transition:0.5s;
+}
+
+.card:hover::before{
+    left:100%;
+}
+
+/* ===================================== */
+/* ⭐ SCREEN ANIMATION */
+/* ===================================== */
+
+.screen{
+    animation:fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ===================================== */
+/* ⭐ GLASS EFFECT FOR CALCULATOR BOX */
+/* ===================================== */
+
+.calculator-box{
+    background:rgba(255,255,255,0.9);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.3);
+}
+
+/* ===================================== */
+/* ⭐ RESULT HIGHLIGHT */
+/* ===================================== */
+
+#cgpaResult,
+#attendanceResult{
+    font-size:26px;
+    color:#2563eb;
+    font-weight:bold;
+    margin-top:25px;
+}
+
+/* ===================================== */
+/* ⭐ ATTENDANCE MESSAGE BOX */
+/* ===================================== */
+
+#attendanceMessage{
+    margin-top:15px;
+    padding:12px;
+    border-radius:12px;
+    background:#f1f5f9;
+    font-size:14px;
+}
+
+/* ===================================== */
+/* ⭐ SCROLL FIX FOR CHAT */
+/* ===================================== */
+
+#chatMessages{
+    scroll-behavior:smooth;
+}
+
+/* ===================================== */
+/* ⭐ MAP IMPROVEMENT */
+/* ===================================== */
+
+#map{
+    border-top:1px solid #e2e8f0;
+}
+
+/* ===================================== */
+/* ⭐ RESPONSIVE CARD UPGRADE */
+/* ===================================== */
+
+@media(max-width:768px){
+
+    .card{
+        padding:25px;
+    }
+
+    .calculator-box{
+        width:92%;
+    }
+
+}
+/* ===================================== */
+/* 🌟 GLOBAL SMOOTH UI FEEL */
+/* ===================================== */
+
+*{
+    scroll-behavior:smooth;
+}
+
+body{
+    background: linear-gradient(135deg, #f1f5f9, #e0f2fe, #f8fafc);
+    background-size: 300% 300%;
+    animation: bgMove 12s ease infinite;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* ===================================== */
+/* 🌟 GLASS MORPHISM UPGRADE */
+/* ===================================== */
+
+.card,
+.calculator-box,
+.topbar{
+    backdrop-filter: blur(12px);
+    background: rgba(255,255,255,0.75);
+    border: 1px solid rgba(255,255,255,0.4);
+}
+
+/* ===================================== */
+/* 🌟 FLOATING ANIMATION FOR CARDS */
+/* ===================================== */
+
+.card{
+    animation: floatCard 4s ease-in-out infinite;
+}
+
+@keyframes floatCard{
+    0%{transform:translateY(0px)}
+    50%{transform:translateY(-6px)}
+    100%{transform:translateY(0px)}
+}
+
+/* ===================================== */
+/* 🌟 HOVER 3D EFFECT */
+/* ===================================== */
+
+.card:hover{
+    transform: perspective(1000px) rotateX(4deg) rotateY(-4deg) scale(1.05);
+    box-shadow:0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* ===================================== */
+/* 🌟 BUTTON INTERACTIVE GLOW */
+/* ===================================== */
+
+button{
+    position:relative;
+    overflow:hidden;
+}
+
+button::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition:0.5s;
+}
+
+button:hover::after{
+    left:100%;
+}
+
+/* ===================================== */
+/* 🌟 INPUT FOCUS ANIMATION */
+/* ===================================== */
+
+input:focus, select:focus{
+    transform:scale(1.02);
+    border-color:#2563eb;
+    box-shadow:0 0 15px rgba(37,99,235,0.25);
+}
+
+/* ===================================== */
+/* 🌟 TOPBAR FLOAT EFFECT */
+/* ===================================== */
+
+.topbar{
+    position:sticky;
+    top:0;
+    z-index:100;
+    animation: slideDown 0.5s ease;
+}
+
+@keyframes slideDown{
+    from{transform:translateY(-100%)}
+    to{transform:translateY(0)}
+}
+
+/* ===================================== */
+/* 🌟 SCREEN TRANSITION ANIMATION */
+/* ===================================== */
+
+.screen{
+    animation: screenFade 0.5s ease;
+}
+
+@keyframes screenFade{
+    from{
+        opacity:0;
+        transform:scale(0.98);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* ===================================== */
+/* 🌟 COURSE CARD PREMIUM LOOK */
+/* ===================================== */
+
+.course-card{
+    position:relative;
+    overflow:hidden;
+}
+
+.course-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(120deg, transparent, rgba(37,99,235,0.1), transparent);
+    transition:0.6s;
+}
+
+.course-card:hover::before{
+    left:120%;
+}
+
+/* ===================================== */
+/* 🌟 AI BUTTON PULSE EFFECT */
+/* ===================================== */
+
+#aiBtn{
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(37,99,235,0.4)}
+    70%{box-shadow:0 0 0 15px rgba(37,99,235,0)}
+    100%{box-shadow:0 0 0 0 rgba(37,99,235,0)}
+}
+
+/* ===================================== */
+/* 🌟 SCROLLBAR CUSTOM */
+/* ===================================== */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#2563eb;
+    border-radius:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#f1f5f9;
+}
+
+/* ===================================== */
+/* 🌟 MOBILE ENHANCEMENT */
+/* ===================================== */
+
+@media(max-width:768px){
+
+    .card:hover{
+        transform:scale(1.02);
+    }
+
+    .hero h1{
+        animation:none;
+    }
+}
+
+/* ===================================== */
+/* 📚 SMART LEARNING HUB UI */
+/* ===================================== */
+
+#courseScreen .calculator-box{
+    max-width:600px;
+    padding:25px;
+}
+
+/* Dropdown styling */
+#courseScreen select{
+    width:100%;
+    padding:12px;
+    margin-top:12px;
+    border-radius:12px;
+    border:1px solid #cbd5e1;
+    background:white;
+    font-size:15px;
+    transition:0.3s;
+}
+
+#courseScreen select:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 12px rgba(37,99,235,0.2);
+    transform:scale(1.02);
+}
+
+/* Button upgrade */
+#courseScreen button{
+    width:100%;
+    margin-top:15px;
+    padding:12px;
+    border-radius:12px;
+    border:none;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#courseScreen button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(37,99,235,0.25);
+}
+
+/* Course cards */
+.course-card{
+    background:white;
+    margin-top:15px;
+    padding:18px;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:0.3s;
+    position:relative;
+    overflow:hidden;
+}
+
+.course-card:hover{
+    transform:translateY(-5px);
+}
+
+/* Glow animation effect */
+.course-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(37,99,235,0.08),
+        transparent
+    );
+    transition:0.5s;
+}
+
+.course-card:hover::before{
+    left:120%;
+}
+
+/* Subject title */
+.course-card h3{
+    color:#2563eb;
+    margin-bottom:10px;
+    font-size:18px;
+}
+
+/* Links */
+.course-card a{
+    display:block;
+    margin:6px 0;
+    padding:8px;
+    border-radius:10px;
+    background:#f1f5f9;
+    color:#1d4ed8;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.course-card a:hover{
+    background:#e0f2fe;
+    transform:translateX(5px);
+}
+
+/* Scroll effect */
+#courseOutput{
+    margin-top:20px;
+    max-height:350px;
+    overflow-y:auto;
+    padding-right:5px;
+}
+
+/* scrollbar */
+#courseOutput::-webkit-scrollbar{
+    width:6px;
+}
+
+#courseOutput::-webkit-scrollbar-thumb{
+    background:#2563eb;
+    border-radius:10px;
+}
+
+/* ===================================== */
+/* 🔙 FIX COURSE SCREEN BACK BUTTON SIZE */
+/* ===================================== */
+
+#courseScreen .topbar button{
+    width:45px;
+    height:45px;
+    padding:0;
+    font-size:16px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:none;
+}
+
+/* prevent global button hover scale affecting it */
+#courseScreen .topbar button:hover{
+    transform:none;
+    box-shadow:none;
+}/* ============================= */
+/* 👤 PROFILE CARD DESIGN */
+/* ============================= */
+
+.profile-box{
+    text-align:center;
+}
+
+#profileOutput{
+    margin-top:15px;
+    padding:15px;
+    background:#f1f5f9;
+    border-radius:12px;
+}
+
+/* ============================= */
+/* 📊 DASHBOARD UI */
+/* ============================= */
+
+.dashboard-container{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:40px;
+}
+
+.dash-card{
+    width:220px;
+    padding:25px;
+    background:rgba(255,255,255,0.8);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.dash-card:hover{
+    transform:translateY(-8px);
+}
+
+.dash-card h1{
+    color:#2563eb;
+    font-size:40px;
+}
